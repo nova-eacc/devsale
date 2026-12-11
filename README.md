@@ -53,9 +53,9 @@ the server needs a solana rpc url (`RPC_SOLANA_URL`) and the deployed program id
 honestly:
 
 - the site is live at https://devsale.fun.
-- the solana program is not deployed on mainnet yet.
+- the program is live on solana mainnet: `6qCMTDJWKKspLU39n2NW647QN9Du1ix4bngFCULmzSi`. the upgrade authority is my wallet.
+- verified build: the on-chain program matches this repo at commit `98cbed2` (https://verify.osec.io/status/6qCMTDJWKKspLU39n2NW647QN9Du1ix4bngFCULmzSi).
 - no audit.
-- no verified build yet.
 
 ## license
 
