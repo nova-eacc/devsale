@@ -1,0 +1,10 @@
+node_modules/
+target/
+programs/*/target/
+fixtures/programs/*.so
+.env*
+!.env.example
+*.keypair.json
+.data/
+.next/
+

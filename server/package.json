@@ -1,0 +1,28 @@
+{
+  "name": "@devsale/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "start": "node dist/main.js",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:live": "LIVE=1 vitest run test/live.test.ts",
+    "fixtures": "tsx scripts/fetch-fixtures.ts",
+    "slim-idl": "tsx scripts/slim-idl.ts"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.0",
+    "@solana/web3.js": "^1.99.0",
+    "hono": "^4.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^3.2.0"
+  }
+}

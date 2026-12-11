@@ -1,0 +1,2 @@
+pump.json, pump_amm.json, pump_fees.json: github.com/pump-fun/pump-public-docs idl/ at commit e244b35ba70864c029411e81ed1bbd4dee4d2926 (2026-11-28).
+pump_amm.swap-sdk-1.20.0.json: the pumpAmmJson export of @pump-fun/pump-swap-sdk 1.20.0 (the only IDL found that lists set_coin_creator_fee_bps and admin_set_coin_creator_fee_editable).

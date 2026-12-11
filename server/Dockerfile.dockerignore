@@ -1,0 +1,9 @@
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!server
+server/node_modules
+server/dist
+server/.data
+server/test

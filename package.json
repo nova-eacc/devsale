@@ -1,0 +1,24 @@
+{
+  "name": "devsale",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch:fixtures": "tsx scripts/fetch-fixtures.ts",
+    "fetch:cashback": "tsx tests/devsale/fetch-cashback.ts",
+    "build:probe": "cargo build-sbf --manifest-path programs/fee-probe/Cargo.toml --sbf-out-dir target/deploy",
+    "test:probe": "tsx --test tests/fee-sharing.test.ts",
+    "test:round2": "tsx --test tests/round2.test.ts",
+    "test:streamflow": "cargo build-sbf --manifest-path programs/lock-sale/Cargo.toml --sbf-out-dir target/deploy && tsx --test tests/streamflow.test.ts",
+    "build:devsale": "anchor build --arch v3 -- --features placeholder-fee-recipient && cp target/idl/devsale.json idl/devsale.json && cp target/types/devsale.ts idl/devsale.ts",
+    "test:devsale": "pnpm build:probe && pnpm build:devsale && tsx --test tests/devsale*.test.ts",
+    "e2e:local": "pnpm build:devsale && tsx scripts/e2e-local/run.ts"
+  },
+  "devDependencies": {
+    "@solana/kit": "^8.6.0",
+    "@solana/web3.js": "^1.99.0",
+    "@types/node": "^26.6.11",
+    "litesvm": "1.5.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

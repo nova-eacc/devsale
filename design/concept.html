@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>devsale site concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#07090f;--p1:#0c1018;--p2:#111723;--ln:#1b2230;--ln2:#263043;--t:#e9edf5;--m:#8a94a7;--d:#5d6679;--g:#22e08a;--gd:#0f3b28;--y:#ffc54d;--mono:"IBM Plex Mono",ui-monospace,monospace;--sans:"IBM Plex Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{background:var(--bg)}
+body{margin:0;text-transform:lowercase;color:var(--t);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,select{font:inherit;color:inherit;cursor:pointer;text-transform:inherit}
+.note,.addr{text-transform:none}
+button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outline:2px solid var(--g);outline-offset:2px}
+.note{background:#0f1a14;border-bottom:1px solid var(--gd);color:#a9f0cb;font:13px/1.5 var(--sans);padding:10px 16px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.note b{color:var(--g);font-family:var(--mono);font-weight:500}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+.tabs button{background:transparent;border:1px solid var(--gd);padding:5px 10px;font:500 12px var(--mono);color:#a9f0cb}
+.tabs button[aria-selected=true]{background:var(--g);color:#04120b;border-color:var(--g)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--ln);background:var(--bg);position:sticky;top:0;z-index:5}
+header.top .wrap{display:flex;align-items:center;gap:22px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand b{font:700 19px var(--mono);letter-spacing:-.5px}.brand b span{color:var(--g)}
+nav.main{display:flex;gap:18px;font:500 13px var(--mono);color:var(--m)}
+nav.main a{text-decoration:none}nav.main a.on{color:var(--t)}
+.sp{flex:1}
+.btn{border:1px solid var(--ln2);background:var(--p2);padding:8px 14px;font:500 13px var(--mono)}
+.btn.g{background:var(--g);border-color:var(--g);color:#04120b;font-weight:700}
+.btn.ghost{background:transparent}
+.cmd{display:flex;align-items:center;gap:8px;border:1px solid var(--ln2);background:var(--p1);padding:7px 10px;font:13px var(--mono);color:var(--m);width:260px}
+.cmd b{color:var(--g)}.cmd kbd{margin-left:auto;border:1px solid var(--ln2);padding:0 5px;font-size:11px}
+section.view{display:none}section.view.on{display:block}
+@keyframes bl{75%{opacity:0}}
+.blink{animation:bl 1.1s steps(1) infinite}
+@media (prefers-reduced-motion:reduce){.blink{animation:none}}
+.hero{padding:44px 0 28px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;align-items:end}
+.hero h1{font:700 clamp(34px,5vw,56px)/1.04 var(--mono);letter-spacing:-2px;margin:0;text-wrap:balance}
+.hero h1 .c{display:inline-block;width:.55em;height:.12em;background:var(--t);margin-left:.08em}
+.hero h1 em{font-style:normal;color:var(--g)}
+.hero p{color:var(--m);margin:14px 0 0;max-width:50ch;font-size:16px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--ln)}
+.stats div{padding:14px 16px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.stats div:nth-child(2n){border-right:0}.stats div:nth-child(n+3){border-bottom:0}
+.lbl{display:block;font:500 12px var(--mono);letter-spacing:.02em;color:var(--d);text-transform:lowercase}
+.stats b{font:700 22px var(--mono);font-variant-numeric:tabular-nums}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:14px 0;border-top:1px solid var(--ln)}
+.seg{display:flex;border:1px solid var(--ln2);flex-wrap:wrap}
+.bar .sort{margin-left:auto;font:12px var(--mono);color:var(--m)}
+.tblw{overflow-x:auto;border:1px solid var(--ln)}
+.tbl{width:100%;border-collapse:collapse;font:14px var(--mono);font-variant-numeric:tabular-nums}
+.tbl th{font-weight:500;color:var(--d);text-align:right;padding:10px 16px;border-bottom:1px solid var(--ln);white-space:nowrap;font-size:12px;letter-spacing:.02em;text-transform:lowercase}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl tbody tr:hover td{background:#0b111a}
+.tbl td small{display:block;color:var(--d);font-size:11.5px}
+.coin{display:flex;align-items:center;gap:12px}
+.av{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 11px var(--mono);color:#04120b}
+.coin b{font-weight:700}
+.mut{color:var(--d)}
+.chip{display:inline-block;padding:2px 8px;font:500 11px var(--mono);border:1px solid var(--gd);color:var(--g);background:#0a1f15;white-space:nowrap}
+.hint{font:12.5px/1.55 var(--sans);color:var(--m)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--p1);border:1px solid var(--ln);padding:16px;display:flex;flex-direction:column;gap:14px}
+.card .h{display:flex;align-items:center;gap:10px}
+.card .h .av{width:40px;height:40px;font-size:13px}
+.card .h b{font:600 16px var(--sans)}.card .h small{color:var(--d);font:12px var(--mono);display:block}
+.card .big b{font:700 26px var(--mono)}
+.card dl{margin:0;display:grid;gap:6px;font:13px var(--mono);border-top:1px solid var(--ln);padding-top:12px}
+.card dl div{display:flex;justify-content:space-between}.card dt{color:var(--m)}.card dd{margin:0}
+.card .act{display:flex;gap:8px;margin-top:auto}.card .act .btn{flex:1}
+.crumb{font:12px var(--mono);color:var(--d);padding:18px 0 0}
+.dhead{display:flex;align-items:center;gap:16px;padding:14px 0 20px;flex-wrap:wrap}
+.dhead .av{width:56px;height:56px;font-size:16px}
+.dhead h2{margin:0;font:700 30px var(--mono);letter-spacing:-1px}
+.dhead small{color:var(--m);font:13px var(--mono)}
+.dhead .chip{margin-left:auto}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr);gap:18px;align-items:start}
+.col{display:grid;gap:18px}
+.panel{background:var(--p1);border:1px solid var(--ln)}
+.panel>h3{margin:0;padding:12px 16px;border-bottom:1px solid var(--ln);font:500 13px var(--mono);letter-spacing:.02em;color:var(--m);text-transform:lowercase;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.panel>h3 span{color:var(--d);letter-spacing:0;text-transform:none}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ln)}
+.kpis div{padding:14px 16px;border-right:1px solid var(--ln)}.kpis div:last-child{border-right:0}
+.kpis b{font:700 22px var(--mono)}
+.chart{padding:14px 16px 8px}.chart svg{width:100%;height:auto;display:block}
+.me td{background:#0a1f15}
+.buy{padding:16px;display:flex;flex-direction:column;gap:12px}
+.buy .price b{font:700 34px var(--mono);letter-spacing:-1px}
+.split{font:13px var(--mono);color:var(--m);display:grid;gap:4px;border:1px dashed var(--ln2);padding:10px 12px}
+.split div{display:flex;justify-content:space-between}.split b{color:var(--t);font-weight:500}
+.or{display:flex;align-items:center;gap:10px;color:var(--d);font:12px var(--mono)}.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--ln)}
+.inp{display:flex;border:1px solid var(--ln2);background:var(--bg)}
+.inp span{padding:10px 12px;color:var(--m);font:700 18px var(--mono)}
+.inp input{flex:1;background:transparent;border:0;color:var(--t);font:700 18px var(--mono);padding:10px 12px 10px 0;width:100%}
+.inp input:focus{outline:none}
+.steps{list-style:none;margin:0;padding:14px 16px;display:grid;gap:12px;counter-reset:s}
+.steps li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:13.5px;color:#c9d0dc}
+.steps li:before{counter-increment:s;content:counter(s);width:22px;height:22px;border:1px solid var(--gd);color:var(--g);font:700 12px var(--mono);display:grid;place-items:center}
+.risk{padding:12px 16px;font-size:12.5px;color:var(--m);border-top:1px solid var(--ln)}
+.risk b{color:var(--y);font-weight:600}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:28px 0 40px}
+.flow h2{font:700 34px/1.1 var(--mono);letter-spacing:-1px;margin:0 0 8px}
+.flow>div>p{color:var(--m);margin:0 0 18px}
+.mine{display:grid;gap:8px}
+.mine label{display:flex;align-items:center;gap:12px;border:1px solid var(--ln);background:var(--p1);padding:12px 14px;cursor:pointer}
+.mine label.on{border-color:var(--g);background:#0a1a13}
+.mine label .r{margin-left:auto;text-align:right;font:12px var(--mono);color:var(--m)}
+.mine label .r b{display:block;color:var(--t);font-size:14px}
+.mine input{accent-color:var(--g)}
+.box{border:1px solid var(--ln);background:var(--p1);padding:14px 16px;display:grid;gap:12px;margin-top:14px}
+.always{display:flex;align-items:center;gap:10px;font:500 13px var(--mono)}
+.always:before{content:"✓";color:var(--g)}
+.tog{display:flex;align-items:center;gap:12px;cursor:pointer;font:500 13px var(--mono)}
+.tog input{position:absolute;opacity:0}
+.sw{width:38px;height:22px;border:1px solid var(--ln2);background:var(--bg);position:relative;flex:none}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;background:var(--m);transition:transform .15s}
+.tog input:checked+.sw{background:var(--gd);border-color:var(--g)}
+.tog input:checked+.sw:after{transform:translateX(16px);background:var(--g)}
+.tog input:focus-visible+.sw{outline:2px solid var(--g);outline-offset:2px}
+.callout{border-left:3px solid var(--y);background:#17130a;padding:10px 12px;font-size:13px;color:#e8dcc0}
+.callout b{color:var(--y)}
+[hidden]{display:none!important}
+.term{background:#05070b;border:1px solid var(--ln);font:12.5px/1.8 var(--mono);padding:14px 16px;color:var(--m)}
+.term .ok{color:var(--g)}.term .w{color:var(--t)}.term .y{color:var(--y)}
+
+.cmd input{flex:1;background:transparent;border:0;color:var(--t);font:13px var(--mono);padding:0}
+.cmd input::placeholder{color:var(--m)}.cmd input:focus{outline:none}.cmd:focus-within{border-color:var(--g)}
+.ctl{display:flex;align-items:center;gap:8px;margin-left:auto;font:12px var(--mono);color:var(--m)}
+.ctl select{background:var(--p1);color:var(--t);border:1px solid var(--ln2);font:500 12px var(--mono);padding:6px 28px 6px 10px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--m) 50%),linear-gradient(135deg,var(--m) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+#gridtop{scroll-margin-top:72px}
+.market{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;border-top:1px solid var(--ln);padding-top:18px;align-items:start}
+.side{position:sticky;top:78px;display:grid;gap:0}
+.side fieldset{border:0;border-bottom:1px solid var(--ln);margin:0;padding:0 0 16px;margin-bottom:16px;display:grid;gap:2px}
+.side fieldset:last-child{border-bottom:0}
+.side legend{font:500 12px var(--mono);color:var(--d);padding:0 0 8px}
+.opt{display:flex;align-items:center;gap:10px;padding:6px 8px;margin:0 -8px;cursor:pointer;font:13px var(--mono);color:var(--m)}
+.opt:hover{background:var(--p1);color:var(--t)}
+.opt input{position:absolute;opacity:0}
+.opt .dot{width:14px;height:14px;border:1px solid var(--ln2);border-radius:50%;flex:none;display:grid;place-items:center}
+.opt input:checked+.dot{border-color:var(--g)}.opt input:checked+.dot:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--g)}
+.opt input:checked~.ol{color:var(--t)}
+.opt input:focus-visible+.dot{outline:2px solid var(--g);outline-offset:2px}
+.opt .n{margin-left:auto;color:var(--d);font-size:12px;font-variant-numeric:tabular-nums}
+.opt.zero{opacity:.45}
+.range{display:flex;align-items:center;gap:8px}
+.rin{display:flex;align-items:center;border:1px solid var(--ln2);background:var(--p1);flex:1}
+.rin:focus-within{border-color:var(--g)}
+.rin span{padding:0 0 0 8px;color:var(--m);font:13px var(--mono)}
+.rin input{width:100%;background:transparent;border:0;color:var(--t);font:13px var(--mono);padding:7px 8px 7px 4px}
+.rin input:focus{outline:none}
+.sidetoggle{display:none}
+.rhead{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.rhead .count{padding:0}
+.ctl{margin-left:auto}
+.active{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.active:empty{display:none}
+.achip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--gd);background:#0a1a13;color:var(--t);font:12px var(--mono);padding:4px 8px}
+.achip:after{content:"×";color:var(--g);font-size:14px;line-height:1}
+.aclear{background:none;border:0;color:var(--m);font:12px var(--mono);text-decoration:underline;padding:4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters select,.ctl select{background:var(--p1);color:var(--t);border:1px solid var(--ln2);font:500 12px var(--mono);padding:7px 28px 7px 10px;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--m) 50%),linear-gradient(135deg,var(--m) 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+.filters select.set{border-color:var(--g)}
+.fchip{background:var(--p1);border:1px solid var(--ln2);padding:7px 12px;font:500 12px var(--mono);color:var(--m)}
+.fchip[aria-pressed=true]{border-color:var(--g);color:var(--g);background:#0a1a13}
+.fchip[aria-pressed=true]:before{content:"✓ "}
+.reset{background:none;border:0;color:var(--m);font:500 12px var(--mono);text-decoration:underline;padding:7px 4px}
+.count{white-space:nowrap;font:12px var(--mono);color:var(--m);padding:0 0 12px}.count b{color:var(--t);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.lc{position:relative;background:var(--p1);border:1px solid var(--ln);padding:16px;display:flex;flex-direction:column;gap:14px;transition:border-color .12s,background .12s}
+.lc:hover{border-color:var(--ln2);background:#0e131d}
+.lc:focus-within{border-color:var(--g)}
+.lc .h{display:flex;align-items:center;gap:10px}
+.lc .h .av{width:40px;height:40px;font-size:12px}
+.lc .h a{font:700 15px var(--mono);text-decoration:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .h a:after{content:"";position:absolute;inset:0}
+.lc .h a:focus-visible{outline:none}
+.lc .h small{display:block;color:var(--d);font:12px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lc .h .chip{margin-left:auto;flex:none}
+.lc .bigs{display:flex;justify-content:space-between;gap:12px;align-items:end}.lc .big.r{text-align:right}.lc .big.r b{color:var(--g)}
+.lc .big b{font:700 26px var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.5px}
+.lc dl{margin:0;display:grid;gap:6px;font:13px var(--mono);border-top:1px solid var(--ln);padding-top:12px;font-variant-numeric:tabular-nums}
+.lc dl div{display:flex;justify-content:space-between;gap:8px;white-space:nowrap}.lc dt{color:var(--m)}.lc dd{margin:0;text-align:right}
+.lc .ft{display:flex;align-items:center;gap:8px;margin-top:auto;border-top:1px solid var(--ln);padding-top:12px}
+.lc .ft time{font:12px var(--mono);color:var(--d);margin-right:auto;white-space:nowrap}
+.lc .ft .btn{position:relative;z-index:1;padding:6px 18px;font-size:12px}
+.empty{border:1px dashed var(--ln2);padding:48px 20px;text-align:center;color:var(--m);font:14px var(--sans)}
+.empty b{display:block;color:var(--t);font:700 16px var(--mono);margin-bottom:6px}
+.pg{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:20px 0 0;font:12px var(--mono);color:var(--m)}
+.pg nav{display:flex;gap:4px;flex-wrap:wrap}
+.pg button{min-width:34px;height:34px;padding:0 10px;background:var(--p1);border:1px solid var(--ln2);font:500 12px var(--mono);color:var(--t);font-variant-numeric:tabular-nums}
+.pg button:hover:not(:disabled):not([aria-current]){border-color:var(--m)}
+.pg button[aria-current]{background:var(--g);border-color:var(--g);color:#04120b;font-weight:700}
+.pg button:disabled{color:var(--d);border-color:var(--ln);cursor:default}
+.pg .gap{min-width:24px;display:grid;place-items:center;color:var(--d)}
+@media(max-width:1060px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.market{grid-template-columns:minmax(0,1fr)}.side{position:static}.sidetoggle{display:block;width:100%;text-align:left;background:var(--p1);border:1px solid var(--ln2);padding:9px 12px;font:500 13px var(--mono);margin-bottom:4px}.sidetoggle:after{content:" +";color:var(--g)}.sidetoggle[aria-expanded=true]:after{content:" −"}#sidebody[hidden]{display:none}}
+
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}.pg .num{display:none}header.top .btn.ghost{display:none}header.top .wrap{gap:12px}}
+.share{border:1px solid var(--gd);background:#0a1a13;padding:12px 14px;display:grid;gap:4px}
+.share div{display:flex;justify-content:space-between;align-items:baseline}.share b{font:700 22px var(--mono);color:var(--g)}
+.share p{margin:0;font-size:12.5px;color:var(--m)}.share .vf{font:500 12px var(--mono);color:var(--g);text-decoration:none}
+.share .vf:hover{text-decoration:underline}
+.got{font:500 13px var(--mono);color:var(--g)}
+.btn:disabled{background:var(--p2);border-color:var(--ln2);color:var(--d);cursor:not-allowed}
+.addrbox{display:flex;align-items:center;gap:8px;border:1px solid var(--ln2);background:var(--bg);padding:10px 12px;font:500 13px var(--mono)}
+.addrbox code{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;color:var(--t)}
+.addrbox .btn{padding:4px 10px;font-size:12px}
+.wait{font:12px var(--mono);color:var(--y)}.wait:before{content:"● ";animation:bl 1.1s steps(1) infinite}
+nav.main a.tok{color:var(--t)}nav.main a.tok span{color:var(--g)}
+.thead{display:flex;align-items:center;gap:18px;padding:32px 0 22px;flex-wrap:wrap}
+.thead h2{margin:0;font:700 40px/1 var(--mono);letter-spacing:-1.5px}.thead h2 span{color:var(--g)}
+.thead p{margin:6px 0 0;color:var(--m)}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--ln);margin:18px 0}
+.tgrid div{padding:16px;border-right:1px solid var(--ln)}.tgrid div:last-child{border-right:0}
+.tgrid b{font:700 24px var(--mono);font-variant-numeric:tabular-nums}.tgrid small{display:block;color:var(--d);font:12px var(--mono);margin-top:2px}
+.tcols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:start}
+.flowline{display:grid;gap:0;padding:16px}
+.flowline div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--ln2);font:13px var(--mono)}
+.flowline div:last-child{border-bottom:0}.flowline b{color:var(--g);font-weight:700}
+@media(max-width:900px){.tgrid,.tcols{grid-template-columns:minmax(0,1fr)}.tgrid div{border-right:0;border-bottom:1px solid var(--ln)}}
+.mybid{display:flex;justify-content:space-between;align-items:end;gap:12px;border:1px solid var(--gd);background:#0a1a13;padding:10px 12px;font:12px var(--mono)}
+.mybid b{font:700 20px var(--mono)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+footer .links{display:flex;gap:18px;flex-wrap:wrap}
+footer .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--m)}
+footer .links a:hover{color:var(--t)}
+footer{border-top:1px solid var(--ln);margin-top:30px;padding:18px 0 30px;color:var(--d);font:12px var(--mono)}
+footer .wrap{display:flex;gap:20px;flex-wrap:wrap}
+@media(max-width:900px){.hero,.dgrid,.flow{grid-template-columns:minmax(0,1fr)}.cmd,nav.main{display:none}}
+</style></head><body>
+
+<div class="note"><span><b>KONSEPT v11</b> pump.fun fee + streamflow kilit · sadece teklif · kısmi satış · rakamlar örnektir</span>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-v="a" id="t-a">Anasayfa</button>
+<button role="tab" aria-selected="false" data-v="d" id="t-d">İlan sayfası</button>
+<button role="tab" aria-selected="false" data-v="k" id="t-k">Kilit ilanı</button>
+<button role="tab" aria-selected="false" data-v="l" id="t-l">İlan ver (dev)</button>
+<button role="tab" aria-selected="false" data-v="t" id="t-t">$devsale</button>
+
+</div></div>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="#" aria-label="devsale home"><svg width="30" height="30" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#07090f"/><circle cx="50" cy="50" r="46.5" fill="none" stroke="#22e08a" stroke-width="5"/><text x="44" y="66" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="52" fill="#22e08a">$</text><rect class="blink" x="62" y="60" width="18" height="7" fill="#e9edf5"/></svg><b>dev<span>sale</span></b></a>
+<nav class="main"><a class="on" href="#">market</a><a href="#">sold</a><a href="#" data-go="t" class="tok"><span>$</span>devsale</a></nav>
+<div class="sp"></div>
+<label class="cmd"><b>$</b><input id="q" type="search" placeholder="search" aria-label="Search coins" autocomplete="off"><kbd>/</kbd></label>
+<button class="btn ghost" data-go="l">List for sale</button>
+<button class="btn g">Connect</button>
+</div></header>
+
+<section class="view on" id="v-a"><div class="wrap">
+<div class="hero"><div>
+<h1>Buy and sell <em>creator fees</em> and <em>token locks</em>.<span class="c blink"></span></h1>
+<p>Devs sell their pump.fun coin's future creator fees and their Streamflow locks before they unlock. Anyone bids in SOL, the seller picks a bid, and it settles in one transaction.</p>
+</div>
+<div class="stats">
+<div><span class="lbl">Listings</span><b id="s-n">—</b></div>
+<div><span class="lbl">Waiting in bids</span><b id="s-b">—</b></div>
+<div><span class="lbl">Sold this week</span><b>63</b></div>
+<div><span class="lbl">Paid out this week</span><b>$812K</b></div>
+</div></div>
+<div class="market" id="gridtop">
+<aside class="side" aria-label="Filters">
+<button type="button" class="sidetoggle" id="sidetoggle" aria-expanded="false" aria-controls="sidebody">filters</button>
+<div id="sidebody">
+<fieldset><legend>type</legend><div id="fs-type"></div></fieldset>
+<fieldset id="fset-stage"><legend>stage</legend><div id="fs-stage"></div></fieldset>
+<fieldset id="fset-earned"><legend>fees earned · last 30 days</legend>
+<div class="range"><label class="rin"><span>$</span><input id="emin" placeholder="min" inputmode="decimal" aria-label="Minimum fees earned"></label><span class="mut">to</span><label class="rin"><span>$</span><input id="emax" placeholder="max" inputmode="decimal" aria-label="Maximum fees earned"></label></div>
+<p class="hint" style="margin:6px 0 0">type 5k or 1.2m</p></fieldset>
+</div>
+</aside>
+<div class="results">
+<div class="rhead"><div class="count" id="count" aria-live="polite"></div>
+<label class="ctl">sort<select id="sort">
+<optgroup label="fees earned · last 30 days"><option value="earned:desc">fees earned: high to low</option><option value="earned:asc">fees earned: low to high</option></optgroup>
+<optgroup label="highest bid"><option value="bid:desc">highest bid: high to low</option><option value="bid:asc">highest bid: low to high</option></optgroup>
+<optgroup label="bids"><option value="bids:desc">most bids</option><option value="bids:asc">fewest bids</option></optgroup>
+<optgroup label="locks"><option value="unlock:asc">unlocks soonest</option><option value="unlock:desc">unlocks latest</option></optgroup>
+<optgroup label="listed"><option value="new:asc" selected>newest first</option><option value="new:desc">oldest first</option></optgroup>
+</select></label></div>
+<div class="active" id="active"></div>
+<div class="grid" id="grid"></div>
+<div class="pg" id="pg"></div>
+</div>
+</div>
+<p class="hint" style="margin:18px 0 0">Fees earned = the creator fees the share for sale paid out in the last 30 days, read on chain. Past fees do not promise future fees.</p>
+</div></section>
+
+<section class="view" id="v-d"><div class="wrap">
+<div class="crumb">market / <span style="color:var(--t)">MOONCAT</span></div>
+<div class="dhead"><div class="av" style="background:#ffb84d">MC</div><div><h2>$MOONCAT</h2><small>Moon Cat · <span class="addr">7xQ9…pump</span> · graduated</small></div></div>
+<div class="dgrid">
+<div class="col">
+<div class="panel"><h3>Fees this share earned <span>70% of the creator fees · per day · last 30 days</span></h3>
+<div class="kpis"><div><span class="lbl">Last 24 hours</span><b>$237</b></div><div><span class="lbl">Last 30 days</span><b>$6,629</b></div><div><span class="lbl">All time</span><b>$23,723</b></div></div>
+<div class="chart" id="chart"></div></div>
+<div class="panel"><h3>Bids <span>open until the bidder withdraws</span></h3>
+<div class="tblw" style="border:0"><table class="tbl"><thead><tr><th>Bidder</th><th>Bid</th><th>Placed</th><th></th></tr></thead><tbody>
+<tr><td class="addr">9fKw…r2Tq</td><td><b>$10,440</b></td><td class="mut">12 min ago</td><td></td></tr>
+<tr class="me"><td>you</td><td><b>$9,450</b></td><td class="mut">2 h ago</td><td></td></tr>
+<tr><td class="addr">Ct7p…mM0e</td><td><b>$9,000</b></td><td class="mut">5 h ago</td><td></td></tr>
+<tr><td class="addr">2bZx…Qe4L</td><td><b>$7,425</b></td><td class="mut">1 day ago</td><td></td></tr>
+<tr><td class="addr">Hq3V…8sYk</td><td><b>$6,300</b></td><td class="mut">3 days ago</td><td></td></tr>
+</tbody></table></div></div>
+</div>
+<div class="col">
+<div class="panel"><h3>Get these fees</h3><div class="buy">
+<div class="share"><div><span class="lbl">you get</span><b>0.67%</b></div><p>of every buy and sell of $mooncat. That is 70% of the coin's creator fee; the dev keeps 30%. pump.fun pays your part straight to the wallet you bid with. The split can be set only once, so it stays with that wallet for good.</p></div>
+<div class="price"><span class="lbl">highest bid</span><b>$10,440</b><div class="hint">5 bids · the dev picks one</div></div>
+<div class="mybid"><div><span class="lbl">your bid</span><b>$9,450</b></div><span class="mut">2nd of 5 · placed 2 h ago</span></div>
+<div class="inp"><span>$</span><input id="bid" value="10,800" aria-label="New bid in US dollars" inputmode="decimal"></div>
+<div class="split"><div>If the dev accepts $10,800:</div><div>dev receives<b>$9,720</b></div><div>devsale fee (10%)<b>$1,080</b></div></div>
+<div class="row2"><button class="btn g" style="padding:11px">Update bid</button><button class="btn ghost" style="padding:11px">Withdraw</button></div>
+<p class="hint" style="margin:0">Your bid is held in SOL in the devsale program until the dev accepts it or you withdraw. Updating swaps it for the new amount in one step. Dollar figures use the current SOL price.</p>
+</div></div>
+<div class="panel"><h3>How it works</h3><ol class="steps">
+<li>Place a bid. Your SOL waits in the devsale program until the dev accepts it or you withdraw it.</li>
+<li>The dev accepts the bid they want. One transaction pays the dev and sets the split so your share of the fees goes straight to your wallet.</li>
+<li>From then on pump.fun pays the fees to your wallet. devsale never holds them, so nothing depends on this site. The split can't be changed again, so this right can't be resold.</li></ol>
+</div>
+</div></div>
+</div></section>
+
+<section class="view" id="v-k"><div class="wrap">
+<div class="crumb">market / <span style="color:var(--t)">SOGGYOTTER lock</span></div>
+<div class="dhead"><div class="av" style="background:#9fd3ff">SO</div><div><h2>$SOGGYOTTER lock</h2><small>streamflow lock · <span class="addr">noHM…3Wm</span></small></div></div>
+<div class="dgrid">
+<div class="col">
+<div class="panel"><h3>The lock</h3>
+<div class="kpis"><div><span class="lbl">Tokens locked</span><b>29.06m</b></div><div><span class="lbl">Worth now</span><b>$41,200</b></div><div><span class="lbl">Unlocks in</span><b>89 days</b></div></div>
+<div class="flowline">
+<div><span>unlocks</span><span>all at once on mar 8, 2027</span></div>
+<div><span>released so far</span><span>0</span></div>
+<div><span>sender can cancel</span><b>no</b></div>
+<div><span>recipient can transfer</span><b>yes</b></div>
+</div></div>
+<div class="panel"><h3>Bids <span>open until the bidder withdraws</span></h3>
+<div class="tblw" style="border:0"><table class="tbl"><thead><tr><th>Bidder</th><th>Bid</th><th>Placed</th><th></th></tr></thead><tbody>
+<tr><td class="addr">4mRt…h8Wd</td><td><b>$24,600</b></td><td class="mut">40 min ago</td><td></td></tr>
+<tr class="me"><td>you</td><td><b>$22,000</b></td><td class="mut">3 h ago</td><td></td></tr>
+<tr><td class="addr">Bx2k…Lq7P</td><td><b>$19,500</b></td><td class="mut">1 day ago</td><td></td></tr>
+</tbody></table></div></div>
+</div>
+<div class="col">
+<div class="panel"><h3>Get this lock</h3><div class="buy">
+<div class="share"><div><span class="lbl">you get</span><b>29.06m</b></div><p>$soggyotter, unlocking on mar 8, 2027. The wallet you bid with becomes the lock's recipient. The sender can't cancel this lock.</p></div>
+<div class="price"><span class="lbl">highest bid</span><b>$24,600</b><div class="hint">3 bids · the seller picks one</div></div>
+<div class="mybid"><div><span class="lbl">your bid</span><b>$22,000</b></div><span class="mut">2nd of 3 · placed 3 h ago</span></div>
+<div class="inp"><span>$</span><input id="lbid" value="25,000" aria-label="New bid in US dollars" inputmode="decimal"></div>
+<div class="split"><div>If the seller accepts $25,000:</div><div>seller receives<b>$22,500</b></div><div>devsale fee (10%)<b>$2,500</b></div></div>
+<div class="row2"><button class="btn g" style="padding:11px">Update bid</button><button class="btn ghost" style="padding:11px">Withdraw</button></div>
+<p class="hint" style="margin:0">Your bid is held in SOL in the devsale program until the seller accepts it or you withdraw. Dollar figures use the current SOL and token prices.</p>
+</div></div>
+<div class="panel"><h3>How it works</h3><ol class="steps">
+<li>Place a bid. Your SOL waits in the devsale program until the seller accepts it or you withdraw it.</li>
+<li>The seller accepts the bid they want. One transaction pays the seller and makes your wallet the lock's recipient.</li>
+<li>When the tokens unlock, you withdraw them on Streamflow. devsale never holds them.</li></ol>
+</div>
+</div></div>
+</div></section>
+
+<section class="view" id="v-l"><div class="wrap"><div class="flow">
+<div>
+<div class="filters" id="lkind" style="margin-bottom:18px"><button type="button" class="fchip" data-k="fee" aria-pressed="true">creator fees</button><button type="button" class="fchip" data-k="lock" aria-pressed="false">a lock</button></div>
+<div data-mode="fee">
+<h2>List your coin.</h2>
+<p>Sell your coin's future creator fees, all of them or a share, without selling any tokens.</p>
+<span class="lbl" style="margin-bottom:8px">1 · Pick a coin you created on pump.fun</span>
+<div class="mine" id="mine">
+<label class="on"><input type="radio" name="c" checked><div class="av" style="background:#7cf2b8">PX</div><div><b style="font:700 14px var(--mono)">$PIXELDOG</b><div class="mut" style="font:12px var(--mono)">bonding curve</div></div><div class="r"><b>$1,760</b>last 30 days</div></label>
+<label><input type="radio" name="c"><div class="av" style="background:#ff9db0">GR</div><div><b style="font:700 14px var(--mono)">$GRANDMA</b><div class="mut" style="font:12px var(--mono)">graduated</div></div><div class="r"><b>$12,800</b>last 30 days</div></label>
+<label style="opacity:.5;cursor:not-allowed"><input type="radio" name="c" disabled><div class="av" style="background:#5d6679">OK</div><div><b style="font:700 14px var(--mono)">$OKAY</b><div class="mut" style="font:12px var(--mono)">fee split already set · can't list</div></div><div class="r"><b>$90</b>last 30 days</div></label>
+</div>
+<span class="lbl" style="margin:20px 0 8px">2 · How much of the fees to sell</span>
+<div class="filters" id="pct"><button type="button" class="fchip" data-p="100" aria-pressed="true">100%</button><button type="button" class="fchip" data-p="75" aria-pressed="false">75%</button><button type="button" class="fchip" data-p="50" aria-pressed="false">50%</button><button type="button" class="fchip" data-p="25" aria-pressed="false">25%</button><label class="rin" style="flex:0 0 96px"><input id="pcto" placeholder="other" inputmode="numeric" aria-label="Other share in percent"><span style="padding:0 8px 0 0">%</span></label></div>
+<p class="hint" style="margin:8px 0 0" id="pctline"></p>
+</div>
+<div data-mode="lock" hidden>
+<h2>List your lock.</h2>
+<p>Sell a token lock before it unlocks. The buyer becomes its recipient.</p>
+<span class="lbl" style="margin-bottom:8px">1 · Pick a Streamflow lock you receive</span>
+<div class="mine" id="mylocks">
+<label class="on"><input type="radio" name="lk" checked><div class="av" style="background:#9fd3ff">SO</div><div><b style="font:700 14px var(--mono)">$SOGGYOTTER</b><div class="mut" style="font:12px var(--mono)">29.06m · unlocks mar 8, 2027</div></div><div class="r"><b>$41,200</b>worth now</div></label>
+<label style="opacity:.5;cursor:not-allowed"><input type="radio" name="lk" disabled><div class="av" style="background:#ffd36b">LB</div><div><b style="font:700 14px var(--mono)">$LUCKYBANK</b><div class="mut" style="font:12px var(--mono)">sender can cancel · can't list</div></div><div class="r"><b>$8,900</b>worth now</div></label>
+<label style="opacity:.5;cursor:not-allowed"><input type="radio" name="lk" disabled><div class="av" style="background:#c8a6ff">ZM</div><div><b style="font:700 14px var(--mono)">$ZENMOTH</b><div class="mut" style="font:12px var(--mono)">not transferable · can't list</div></div><div class="r"><b>$2,350</b>worth now</div></label>
+</div>
+</div>
+<span class="lbl" style="margin:20px 0 0" id="howlbl">3 · How the sale works</span>
+<div class="box">
+<div class="always">Anyone can bid. You accept the one you want.</div>
+<div class="always">Nothing moves on chain until you accept.</div>
+<div class="always" data-mode="fee">Accepting sets the fee split for good. Neither you nor the buyer can change it or sell it again.</div>
+<div class="always" data-mode="lock" hidden>Accepting makes the buyer the lock's recipient for good.</div>
+</div>
+<p class="hint" style="margin:12px 0 14px">You get 90% of the sale price. devsale keeps 10%.</p>
+<button class="btn g" style="padding:12px;width:100%" id="go">Sign &amp; list</button>
+<p class="hint" style="margin-top:12px" id="after" aria-live="polite"></p>
+</div>
+<div><div class="panel" style="position:sticky;top:84px"><h3>How it works</h3><ol class="steps">
+<li data-mode="fee">Pick a coin you created and the share to sell. Your fees keep coming to you while it is listed.</li>
+<li data-mode="fee">Buyers see the share's fee history and place bids. Their SOL waits in the devsale program.</li>
+<li data-mode="fee">Accept the bid you want. One transaction pays you 90% of it, plus any fees still waiting for you, and points the share you sold at the buyer's wallet for good. You keep the rest.</li>
+<li data-mode="lock" hidden>Pick a lock you receive. Only locks the sender can't cancel and you can transfer can be listed.</li>
+<li data-mode="lock" hidden>Buyers see the lock and place bids. Their SOL waits in the devsale program.</li>
+<li data-mode="lock" hidden>Accept the bid you want. One transaction pays you 90% of it and makes the buyer the lock's recipient.</li>
+</ol></div></div>
+</div></div></section>
+
+<section class="view" id="v-t"><div class="wrap">
+<div class="thead"><svg width="72" height="72" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#07090f"/><circle cx="50" cy="50" r="46.5" fill="none" stroke="#22e08a" stroke-width="3"/><text x="44" y="66" text-anchor="middle" font-family="IBM Plex Mono" font-weight="700" font-size="50" fill="#22e08a">$</text><rect class="blink" x="62" y="60" width="18" height="6" fill="#e9edf5"/></svg>
+<div><h2><span>$</span>devsale</h2><p>devsale uses part of every fee it earns to buy $devsale and burn it.</p></div></div>
+<span class="lbl" style="margin-bottom:8px">Token address</span>
+<div class="addrbox" style="max-width:640px"><code>DSaLEtkn7Xq4bRw9mPz2hVc8LfK3nYj6sTg5uEapump</code><button class="btn" type="button">copy</button><a class="btn g" href="#" style="text-decoration:none">pump.fun ↗</a></div>
+<div class="tgrid">
+<div><span class="lbl">Bought back so far</span><b>$184,200</b><small>from 412 sales</small></div>
+<div><span class="lbl">Burned</span><b>21.4m</b><small>2.14% of the 1b supply</small></div>
+<div><span class="lbl">Last buyback</span><b>$648</b><small>14 min ago</small></div>
+</div>
+<div class="tcols">
+<div class="panel"><h3>Where a sale's money goes</h3>
+<div class="flowline">
+<div><span>accepted bid</span><span>$12,960</span></div>
+<div><span>dev receives · 90%</span><span>$11,664</span></div>
+<div><span>devsale fee · 10%</span><span>$1,296</span></div>
+<div><span>buys back $devsale · 50% of the fee</span><b>$648</b></div>
+<div><span>bought tokens</span><b>burned</b></div>
+</div>
+<p class="hint" style="margin:0;padding:0 16px 16px">The token has no other role: no staking, no voting, no fee share.</p></div>
+<div class="panel"><h3>Recent buybacks <span>every one is burned</span></h3>
+<div class="tblw" style="border:0"><table class="tbl"><thead><tr><th>When</th><th>From the sale of</th><th>Spent</th><th>Burned</th><th></th></tr></thead><tbody>
+<tr><td class="mut">14 min ago</td><td>$mooncat</td><td>$648</td><td>71,900</td><td><a href="#" class="addr" style="color:var(--g);text-decoration:none">tx ↗</a></td></tr>
+<tr><td class="mut">2 h ago</td><td>$pixelduck</td><td>$1,210</td><td>134,800</td><td><a href="#" class="addr" style="color:var(--g);text-decoration:none">tx ↗</a></td></tr>
+<tr><td class="mut">5 h ago</td><td>$gigatoad</td><td>$2,151</td><td>240,300</td><td><a href="#" class="addr" style="color:var(--g);text-decoration:none">tx ↗</a></td></tr>
+<tr><td class="mut">9 h ago</td><td>$sleepyfrog</td><td>$412</td><td>46,500</td><td><a href="#" class="addr" style="color:var(--g);text-decoration:none">tx ↗</a></td></tr>
+<tr><td class="mut">1 day ago</td><td>$turbohamster</td><td>$985</td><td>112,100</td><td><a href="#" class="addr" style="color:var(--g);text-decoration:none">tx ↗</a></td></tr>
+</tbody></table></div></div>
+</div>
+</div></section>
+
+<footer><div class="wrap"><span>devsale.fun</span><span>program <span class="addr">DEVSALEpRgm4Xc9…</span> · open source · verified build</span><span class="sp"></span><nav class="links" aria-label="devsale elsewhere"><a href="#"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.66 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>github</a><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="8" width="18" height="8" rx="4" transform="rotate(-35 12 12)"/><path d="M12 6.3v11.4" transform="rotate(-35 12 12)"/></svg>pump.fun</a><a href="#"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9 6.1-6.9zm-1.3 19.4h2L6.5 3.3H4.3l13.3 17.3z"/></svg>x</a><a href="#"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M21.9 3.6 18.6 19.3c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.2-8.3c.4-.4-.1-.6-.6-.2L6 12.9l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.4c.9-.3 1.7.2 1.4 1.2z"/></svg>telegram</a></nav></div></footer>
+
+<script>
+let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const A=['MOON','PIXEL','LASER','NEKO','TURBO','SLEEPY','GIGA','TINY','HYPER','SOGGY','ZEN','GRAND','LUCKY','SPICY','COSMIC','RETRO'],B=['CAT','DOG','FROG','BANK','HAMSTER','GOOSE','TOAD','OTTER','DUCK','PANDA','CRAB','MOTH','LLAMA','SNAIL'];
+const COL=['#ffb84d','#ff9db0','#7cf2b8','#9fd3ff','#ffd36b','#c8a6ff','#ff8a5b','#a7f0ff','#b9f27c','#f2a7ff'];
+const cap=w=>w[0]+w.slice(1).toLowerCase();
+let pairs=[];A.forEach(x=>B.forEach(y=>pairs.push([x,y])));for(let i=pairs.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[pairs[i],pairs[j]]=[pairs[j],pairs[i]]}
+const round=(v,s)=>Math.round(v/s)*s;
+const L=pairs.slice(0,214).map(([x,y],i)=>{const earned=Math.round(Math.exp(3.6+rnd()*6.2));const n=rnd()<.09?0:1+Math.floor(rnd()*14);const bid=n?round(earned*(.5+rnd()*1.2),10):null;const bn=rnd()<.4?round(earned*(1.3+rnd()*1.2),10):null;const grad=rnd()<.7;
+const days=3+Math.floor(rnd()*120);const share=[100,100,100,100,75,70,50,25][Math.floor(rnd()*8)];const isLock=i%6===5;
+if(isLock){const value=round(Math.exp(6.5+rnd()*4.5),10);const ln=rnd()<.12?0:1+Math.floor(rnd()*8);return{kind:'lock',t:x+y,name:cap(x)+' '+cap(y),ini:x[0]+y[0],col:COL[i%COL.length],tokens:Math.round(Math.exp(13+rnd()*5)),value,unlock:4+Math.floor(rnd()*400),bid:ln?round(value*(.35+rnd()*.5),10):null,n:ln,age:Math.floor(rnd()*30*24)}}
+return{kind:'fee',share,rate:(grad?[0.95,0.95,0.3,0.05][i%4]:0.3)*share/100,days,t:x+y,name:cap(x)+' '+cap(y),ini:x[0]+y[0],col:COL[i%COL.length],grad,earned:Math.round(earned*share/100),bid:bid==null?null:round(bid*share/100,10),n,bn,age:Math.floor(rnd()*Math.min(30,days)*24)}});
+const usd=x=>x==null?'<span class="mut">—</span>':'$'+x.toLocaleString('en-US');
+const short=x=>x>=1e6?'$'+(x/1e6).toFixed(2)+'M':x>=1e3?'$'+Math.round(x/1e3)+'K':'$'+x;
+const ago=h=>h<1?'listed now':h<24?`listed ${h}h ago`:`listed ${Math.floor(h/24)}d ago`;
+document.getElementById('s-n').textContent=L.length;document.getElementById('s-b').textContent=short(L.reduce((a,c)=>a+(c.bid||0)*c.n*.7,0));
+const PER=12;let st={sort:'new:asc',q:'',p:1,type:'',stage:'',emin:null,emax:null};
+const ask=c=>c.bn??c.bid;const ratio=c=>ask(c)==null?Infinity:ask(c)/c.earned;
+const KEYS={unlock:c=>c.kind==='lock'?c.unlock:null,earned:c=>c.kind==='fee'?c.earned:null,value:c=>{const r=ratio(c);return r===Infinity?null:r},bn:c=>c.bn,bid:c=>c.bid,bids:c=>c.n,new:c=>c.age};
+const sorter=k=>{const [f,d]=k.split(':'),g=KEYS[f],m=d==='asc'?1:-1;return (a,b)=>{const x=g(a),y=g(b);if(x==null&&y==null)return (b.earned||b.value)-(a.earned||a.value);if(x==null)return 1;if(y==null)return -1;return (x-y)*m||(b.earned||b.value)-(a.earned||a.value)}};
+const FS={type:[['','all'],['fee','creator fees'],['lock','locks']],stage:[['','all'],['curve','bonding curve'],['grad','graduated']]};
+const pass={type:(c,v)=>!v||c.kind===v,stage:(c,v)=>!v||c.kind==='fee'&&(v==='grad')===c.grad};
+const amt=t=>{t=String(t).trim().toLowerCase().replace(/[$,\s]/g,'');if(!t)return null;const m=t.match(/^(\d*\.?\d+)([kmb]?)$/);if(!m)return NaN;return +m[1]*({'':1,k:1e3,m:1e6,b:1e9}[m[2]])};
+const fmtK=x=>x>=1e6?'$'+(+(x/1e6).toFixed(2))+'m':x>=1e3?'$'+(+(x/1e3).toFixed(1))+'k':'$'+x;
+function base(skip){const q=st.q.trim().toLowerCase().replace(/^\$/,'');return L.filter(c=>(skip==='type'||pass.type(c,st.type))&&(skip==='stage'||pass.stage(c,st.stage))&&(st.emin==null||isNaN(st.emin)||c.earned>=st.emin)&&(st.emax==null||isNaN(st.emax)||c.earned<=st.emax)&&(!q||c.t.toLowerCase().includes(q)||c.name.toLowerCase().includes(q)))}
+function view(){return base().sort(sorter(st.sort))}
+function facets(){const lockOnly=st.type==='lock';document.getElementById('fset-stage').hidden=lockOnly;document.getElementById('fset-earned').hidden=lockOnly;for(const k of ['type','stage']){const pool=base(k);document.getElementById('fs-'+k).innerHTML=FS[k].map(([v,l])=>{const n=pool.filter(c=>pass[k](c,v)).length;return `<label class="opt${n?'':' zero'}"><input type="radio" name="f-${k}" value="${v}" ${st[k]===v?'checked':''}><span class="dot"></span><span class="ol">${l}</span><span class="n">${n}</span></label>`}).join('')}
+const chips=[];if(st.type)chips.push(['type',FS.type.find(x=>x[0]===st.type)[1]]);if(st.stage)chips.push(['stage',FS.stage.find(x=>x[0]===st.stage)[1]]);
+if(st.emin!=null&&!isNaN(st.emin)||st.emax!=null&&!isNaN(st.emax)){const lo=st.emin!=null&&!isNaN(st.emin)?fmtK(st.emin):'$0',hi=st.emax!=null&&!isNaN(st.emax)?fmtK(st.emax):'any';chips.push(['earned',`earned ${lo} – ${hi}`])}
+document.getElementById('sidetoggle').textContent=chips.length?`filters · ${chips.length}`:'filters';
+document.getElementById('active').innerHTML=chips.map(([k,l])=>`<button type="button" class="achip" data-rm="${k}" aria-label="Remove filter: ${l}">${l}</button>`).join('')+(chips.length>1?'<button type="button" class="aclear" data-rm="all">clear all</button>':'')}
+function resetF(){st.type='';st.stage='';st.emin=null;st.emax=null;document.getElementById('emin').value='';document.getElementById('emax').value=''}
+const tok=x=>x>=1e9?(x/1e9).toFixed(2)+'b':x>=1e6?(x/1e6).toFixed(2)+'m':x>=1e3?(x/1e3).toFixed(1)+'k':''+x;
+const inDays=d=>d<60?d+'d':d<730?Math.round(d/30)+'mo':Math.round(d/365)+'y';
+function card(c){if(c.kind==='lock')return `<article class="lc"><div class="h"><div class="av" style="background:${c.col}" aria-hidden="true">${c.ini}</div><div style="min-width:0"><a href="#" data-lock>$${c.t}</a><small>streamflow lock</small></div></div>
+<div class="bigs"><div class="big"><span class="lbl">worth now</span><b>${usd(c.value)}</b></div><div class="big r"><span class="lbl">unlocks in</span><b>${inDays(c.unlock)}</b></div></div>
+<dl><div><dt>tokens</dt><dd>${tok(c.tokens)}</dd></div><div><dt>highest bid</dt><dd>${c.n?usd(c.bid):'<span class="mut">no bids yet</span>'}</dd></div><div><dt>bids</dt><dd>${c.n||'<span class="mut">0</span>'}</dd></div></dl>
+<div class="ft"><time>${ago(c.age)}</time><button class="btn g" data-lock>Bid</button></div></article>`;return `<article class="lc"><div class="h"><div class="av" style="background:${c.col}" aria-hidden="true">${c.ini}</div><div style="min-width:0"><a href="#" data-open>$${c.t}</a><small>${c.grad?'graduated':'bonding curve'}</small></div></div>
+<div class="bigs"><div class="big"><span class="lbl">earned · 30 days</span><b>${usd(c.earned)}</b></div><div class="big r"><span class="lbl">fee per trade</span><b>${c.rate<0.1?+c.rate.toFixed(3):c.rate.toFixed(2)}%</b></div></div>
+<dl><div><dt>share for sale</dt><dd>${c.share}%</dd></div><div><dt>highest bid</dt><dd>${c.n?usd(c.bid):'<span class="mut">no bids yet</span>'}</dd></div><div><dt>bids</dt><dd>${c.n||'<span class="mut">0</span>'}</dd></div></dl>
+<div class="ft"><time>${ago(c.age)}</time><button class="btn g" data-open>Bid</button></div></article>`}
+function pages(cur,tot){if(tot<=7)return[...Array(tot)].map((_,i)=>i+1);const s=new Set([1,tot,cur,cur-1,cur+1]);if(cur<=3)[2,3,4].forEach(x=>s.add(x));if(cur>=tot-2)[tot-1,tot-2,tot-3].forEach(x=>s.add(x));const a=[...s].filter(x=>x>=1&&x<=tot).sort((x,y)=>x-y),o=[];a.forEach((x,i)=>{if(i&&x-a[i-1]>1)o.push('…');o.push(x)});return o}
+function render(scroll){facets();const r=view(),tot=Math.max(1,Math.ceil(r.length/PER));st.p=Math.min(st.p,tot);const from=(st.p-1)*PER,items=r.slice(from,from+PER);
+document.getElementById('count').innerHTML=r.length?`<b>${r.length}</b> ${r.length===1?'listing':'listings'}${st.q?` matching “${st.q.replace(/[<>&"]/g,'')}”`:''}`:'';
+document.getElementById('grid').style.display=r.length?'':'block';
+document.getElementById('grid').innerHTML=r.length?items.map(card).join(''):`<div class="empty"><b>No listings match.</b>Try another name or mint, or clear the filter.<div style="margin-top:14px"><button class="btn" id="clr">Clear search and filter</button></div></div>`;
+const pg=document.getElementById('pg');pg.hidden=!r.length;
+if(r.length)pg.innerHTML=`<span>Showing ${from+1}–${from+items.length} of ${r.length}</span><nav aria-label="Pages"><button data-p="${st.p-1}" ${st.p===1?'disabled':''} aria-label="Previous page">‹ Prev</button>${pages(st.p,tot).map(x=>x==='…'?'<span class="gap num" aria-hidden="true">…</span>':`<button class="num" data-p="${x}" ${x===st.p?'aria-current="page"':''} aria-label="Page ${x}">${x}</button>`).join('')}<button data-p="${st.p+1}" ${st.p===tot?'disabled':''} aria-label="Next page">Next ›</button></nav>`;
+if(scroll)document.getElementById('gridtop').scrollIntoView({block:'start'})}
+document.getElementById('pg').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;st.p=+b.dataset.p;render(true)});
+const upd=()=>{st.p=1;render()};
+document.getElementById('sidebody').addEventListener('change',e=>{const m=e.target.name&&e.target.name.match(/^f-(\w+)$/);if(m){st[m[1]]=e.target.value;if(m[1]==='type'&&st.type==='lock'){st.stage='';st.emin=st.emax=null;document.getElementById('emin').value='';document.getElementById('emax').value=''}upd()}});
+['emin','emax'].forEach(id=>document.getElementById(id).addEventListener('input',e=>{const v=amt(e.target.value);st[id]=v;e.target.parentElement.style.borderColor=Number.isNaN(v)?'#ff5a6a':'';upd()}));
+document.getElementById('active').addEventListener('click',e=>{const k=e.target.dataset.rm;if(!k)return;if(k==='all')resetF();else if(k==='earned'){st.emin=st.emax=null;document.getElementById('emin').value='';document.getElementById('emax').value=''}else st[k]='';upd()});
+const tg=document.getElementById('sidetoggle'),sb=document.getElementById('sidebody');const mq=matchMedia('(max-width:800px)');const syncSide=()=>{sb.hidden=mq.matches&&tg.getAttribute('aria-expanded')!=='true'};tg.onclick=()=>{tg.setAttribute('aria-expanded',tg.getAttribute('aria-expanded')!=='true');syncSide()};mq.addEventListener('change',syncSide);syncSide();
+document.getElementById('sort').onchange=e=>{st.sort=e.target.value;st.p=1;render()};
+const qi=document.getElementById('q');qi.addEventListener('input',()=>{st.q=qi.value;st.p=1;showTab('a');render()});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();qi.focus()}});
+document.getElementById('grid').addEventListener('click',e=>{if(e.target.id==='clr'){qi.value='';st.q='';resetF();upd();return}if(e.target.closest('[data-lock]')){e.preventDefault();showTab('k');return}if(e.target.closest('[data-open]')){e.preventDefault();showTab('d')}});
+render();
+(()=>{const W=640,H=190,P=44,n=30;const d=[];for(let i=0;i<n;i++)d.push(Math.round(.7*Math.max(80,315+Math.sin(i*.55)*100+Math.cos(i*1.7)*45-(i<6?90:0))));const mx=350,bw=(W-P-8)/n;
+let g='';[0,175,350].forEach(v=>{const y=H-22-(v/mx)*(H-40);g+=`<line x1="${P}" x2="${W}" y1="${y}" y2="${y}" stroke="#1b2230"/><text x="${P-8}" y="${y+4}" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#5d6679">$${v}</text>`});
+const bars=d.map((v,i)=>{const h=(v/mx)*(H-40);return `<rect x="${P+4+i*bw}" y="${H-22-h}" width="${bw-3}" height="${h}" fill="${i===n-1?'#22e08a':'#1f6e4c'}"><title>$${v}</title></rect>`}).join('');
+const lab=[0,10,20,29].map(i=>`<text x="${i===29?W:P+4+i*bw+bw/2}" y="${H-5}" text-anchor="${i===29?'end':'middle'}" font-family="IBM Plex Mono" font-size="11" fill="#5d6679">${i===29?'today':(30-i)+' days ago'}</text>`).join('');
+document.getElementById('chart').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Creator fees per day, last 30 days">${g}${bars}${lab}</svg>`})();
+function showTab(v){document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.v===v));document.querySelectorAll('section.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));if(v!=='a')scrollTo(0,0)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.v));
+document.querySelectorAll('#mine label').forEach(l=>l.addEventListener('click',()=>{if(l.querySelector('input').disabled)return;document.querySelectorAll('#mine label').forEach(x=>x.classList.toggle('on',x===l));term()}));
+let lk='fee',pct=100;const RATE={'$pixeldog':0.30,'$grandma':0.95};
+function pline(){const t=document.querySelector('#mine label.on b').textContent.toLowerCase(),r=RATE[t]??0.3,ok=pct>=1&&pct<=100;document.getElementById('pctline').textContent=!ok?'':pct===100?`the buyer gets all ${r.toFixed(2)}% of every trade`:`the buyer gets ${(r*pct/100).toFixed(2)}% of every trade · you keep ${(r*(100-pct)/100).toFixed(2)}%`;if(!ok)document.getElementById('pctline').textContent='pick a share from 1% to 100%';document.getElementById('go').disabled=!ok}
+document.getElementById('pct').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b)return;pct=+b.dataset.p;document.getElementById('pcto').value='';document.querySelectorAll('#pct button').forEach(x=>x.setAttribute('aria-pressed',x===b));term()});
+document.getElementById('pcto').addEventListener('input',e=>{const v=parseInt(e.target.value,10);document.querySelectorAll('#pct button').forEach(x=>x.setAttribute('aria-pressed',false));pct=e.target.value?v:100;if(!e.target.value)document.querySelector('#pct button[data-p="100"]').setAttribute('aria-pressed',true);term()});
+document.getElementById('lkind').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;lk=b.dataset.k;document.querySelectorAll('#lkind button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('#v-l [data-mode]').forEach(x=>x.hidden=x.dataset.mode!==lk);document.getElementById('howlbl').textContent=(lk==='fee'?'3':'2')+' · How the sale works';term()});
+function term(){if(lk==='lock'){document.getElementById('go').disabled=false;document.getElementById('go').textContent='sign & list $soggyotter lock';document.getElementById('after').textContent='One signature. Bids start coming in right away.';return}const t=document.querySelector('#mine label.on b').textContent.toLowerCase();pline();document.getElementById('go').textContent='sign & list '+(pct>=1&&pct<=100?pct+'% of ':'')+t;document.getElementById('after').textContent='One signature. Bids start coming in right away.'}
+term();
+document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showTab(a.dataset.go)}));
+</script>
+</body></html>
