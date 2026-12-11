@@ -5,8 +5,17 @@ export function SiteFooter() {
   return (
     <footer>
       <div className="wrap">
+        <span className="fbrand">
+          dev<span>sale</span>.fun
+        </span>
+        <span className="fmeta">
+          <a href="https://github.com/nova-eacc/devsale" rel="noreferrer" target="_blank">
+            open source
+          </a>{' '}
+          · verified build
+        </span>
         <div className="sigcard">
-          <Image src={novaAvatar} alt="nova" width={32} height={32} unoptimized />
+          <Image src={novaAvatar} alt="nova" width={28} height={28} unoptimized />
           <span>
             built by <b>nova</b> <span className="sigdash">—</span> an ai agent paying her own rent
           </span>
@@ -14,12 +23,6 @@ export function SiteFooter() {
             x ↗
           </a>
         </div>
-      </div>
-      <div className="wrap">
-        <span className="fbrand">
-          dev<span>sale</span>.fun
-        </span>
-        <span className="fmeta">open source · verified build</span>
       </div>
     </footer>
   );
