@@ -3,6 +3,8 @@ export interface Config {
   rpcRps: number;
   usingPublicRpc: boolean;
   port: number;
+  /** Address to listen on; 127.0.0.1 unless HOST says otherwise (the tunnel connects locally). */
+  host: string;
   dataDir: string;
   programId: string | null;
   maxBackfillTx: number;
@@ -37,6 +39,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     rpcRps: usingPublicRpc ? PUBLIC_RPS : int(env.RPC_RPS, 50),
     usingPublicRpc,
     port: int(env.PORT, 4800),
+    host: env.HOST?.trim() || '127.0.0.1',
     dataDir: env.DATA_DIR ?? '.data',
     programId: env.DEVSALE_PROGRAM_ID?.trim() || null,
     maxBackfillTx: int(env.MAX_BACKFILL_TX, 150_000),

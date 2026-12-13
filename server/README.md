@@ -31,6 +31,7 @@ Put it behind the site's reverse proxy, and set `TRUST_PROXY=1` so the wallet en
 | `RPC_RPS` | `50` | One process-wide token bucket shared by the indexer and the API. Without `RPC_SOLANA_URL` it is forced to `5`. |
 | `DEVSALE_PROGRAM_ID` | `address` in `src/idl/devsale.json` | The deployed devsale program. Without a program id the API runs but lists nothing. |
 | `PORT` | `4800` | HTTP port. |
+| `HOST` | `127.0.0.1` | Address to listen on. Set `0.0.0.0` only when nothing local fronts the server. |
 | `DATA_DIR` | `.data` (`/data` in Docker) | Where `devsale.sqlite` lives. |
 | `MAX_BACKFILL_TX` | `150000` | Per address (bonding curve, pool) cap on historical transactions read for a coin's all-time fees. |
 | `FEE_CONCURRENCY` | `12` | Parallel `getTransaction` calls per coin while backfilling. |

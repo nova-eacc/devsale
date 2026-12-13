@@ -22,8 +22,8 @@ const indexer = new Indexer(rpc, store, price, config, programIdFrom(config.prog
 if (config.indexer) indexer.start();
 
 const app = createApp({ store, rpc, price, config, state: () => indexer.state });
-const server = serve({ fetch: app.fetch, port: config.port }, (info) => {
-  console.log(`devsale server listening on :${info.port} (rpc: ${config.usingPublicRpc ? 'public endpoint' : `${config.rpcUrls.length} configured`}, ${config.rpcRps} rps)`);
+const server = serve({ fetch: app.fetch, port: config.port, hostname: config.host }, (info) => {
+  console.log(`devsale server listening on ${config.host}:${info.port} (rpc: ${config.usingPublicRpc ? 'public endpoint' : `${config.rpcUrls.length} configured`}, ${config.rpcRps} rps)`);
   if (!indexer.state.programId) console.log('no program id configured: set DEVSALE_PROGRAM_ID or publish idl/devsale.json with an address');
 });
 
